@@ -1,0 +1,11 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Введите ID предложения для редактирования</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ id_form.as_p }}
+    <button type="submit" name="offer_id_submit">Загрузить предложение</button>
+  </form>
+{% endblock %}

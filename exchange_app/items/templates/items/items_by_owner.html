@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1> Владельцы и их товары</h1>
+    {% for user in users_with_items %}
+        <hr color="blue">
+        <h4>{{ "---"}} {{ user.username }}  (id = {{ user.id }})
+            {{ ":---"}} Товаров для обмена: {{ user.items_count }}</h4>
+        <ul>
+            {% for item in user.items.all %}
+                <li> {{ " Name: "}} {{ item.title }}
+                    {{ " // "}} {{ " item ID: "}} {{ item.id }}
+                    {{ " // "}} {{ " Description: "}} {{ item.description }}
+                    {{ " // Category:-" }}{{ item.category }} {{ "//" }}</li>
+            {% empty %}
+                <li>Нет товаров</li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+{% endblock %}

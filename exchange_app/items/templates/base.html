@@ -1,0 +1,61 @@
+{% load static %}
+
+<! DOCTYPE html>
+
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Обмен Вещами{% endblock %}</title>
+</head>
+<body bgcolor="#98FF98" text="#7B0000">
+    <header>
+        <h2>  Сервис обмена вещами </h2>
+        <nav>
+            <ul>
+
+                <li><a href="{% url 'items_by_owner' %}">Владельцы и их товары</a></li>
+                <li><a href="{% url 'exchange_offers_list' %}">Список предложений обмена</a></li>
+
+                {% if user.is_authenticated %}
+                    <li>Привет, {{ user.username }}! </li>
+
+                    <hr color="blue">
+                     <li> <b>{{ user.username }},  Ваши товары для обмена: </b> </li>
+                    {% for item in user.items.all %}
+                        <li>
+                            title: {{ item.title }}
+                            {% if item.id %} // --  item ID: {{ item.id }}
+                {% endif %}
+                        </li>
+                    {% empty %}
+                        <li>Нет товаров</li>
+                    {% endfor %}
+                <li><a href="{% url 'add_item' %}">  Добавить товар в мой список</a></li>
+                <li><a href="{% url 'edit_offer' %}">  Изменить существующий в списке товар</a></li>
+                <li><a href="{% url 'delete_item_by_id' %}">  Удалить товар из моего списка</a></li>
+                <li><a href="{% url 'propose_trade_' %}">  Предложить товар для обмена </a></li>
+
+                <hr color="blue">
+
+                    <li><a href="{% url 'login' %}">Войти</a></li>
+                    <li><a href="{% url 'logout' %}">Выйти</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Войти</a></li>
+                    <li><a href="{% url 'register' %}">Регистрация</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy;{{ current_year }} Обмен Вещами. Все права защищены.</p>
+    </footer>
+
+</body>
+</html>

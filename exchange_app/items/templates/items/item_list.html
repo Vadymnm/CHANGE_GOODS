@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Список товаров{% endblock %}
+
+{% block content %}
+<!--    <h1>Список товаров</h1>-->
+<!--    <ul>-->
+<!--        {% for item in items %}-->
+<!--            <li>{{ item.name }} - {{ item.description }}</li>-->
+<!--        {% empty %}-->
+<!--            <li>Нет доступных товаров.</li>-->
+<!--        {% endfor %}-->
+<!--    </ul>-->
+
+<head>
+    <meta charset="UTF-8">
+    <title>Item List</title>
+    <style>
+        .category-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px; /* расстояние между категориями */
+        }
+        .category {
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+            flex: 1 1 150px; /* минимальная ширина категории 150px */
+            text-align: left;
+            background-color: #FFDAB9;
+            color: #00008B;
+        }
+    </style>
+</head>
+    <h1>Товары для обмена:</h1>
+    <hr color="red">
+    <h3>Выберите товар из представленных категорий для просмотра:</h3>
+    <div class="category-container">
+        {% for category, items in items_by_category.items %}
+            <div class="category">
+
+                <h2>{{ category.name }}</h2>
+                <ul>
+                    {% for item in items %}
+                        <li><a href="{% url 'item_detail' item.id %}">
+                            {{ item.title }} {{ '/ id=' }} {{ item.id }}</a></li>
+                    {% empty %}
+                        <li>Нет товаров в данной категории.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
+

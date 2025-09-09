@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Список предложений на обмен:</h2>
+
+    <ul>
+    {% for offer in offers %}
+        <li>
+            <strong>От {{ offer.from_user.username }}</strong>:
+
+            {{ offer.from_user.username }}
+            предлагает обменять: {{ offer.offered_item }} (id={{ offer.offered_item_id }})
+                ↔ на  -- {{ offer.target_item }} (id={{ offer.target_item_id }})
+                // offer id: {{ offer.id }} //
+            <br>
+            ({{ offer.offered_item }}
+            ↔
+            {{ offer.target_item }})
+            — Статус: {{ offer.get_status_display }}
+            <br>
+            Дата: {{ offer.created_at|date:"d.m.Y H:i" }}
+
+            {% if offer.target_item.owner == user and offer.status == 'pending' %}
+                <a href="{% url 'accept_exchange_offer' offer.id %}">Принять</a> |
+                <a href="{% url 'decline_exchange_offer' offer.id %}">Отклонить</a>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>Предложений нет.</li>
+    {% endfor %}
+    </ul>
+
+{% endblock %}
